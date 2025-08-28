@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Products"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "required": true
+    },
+    "Category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "Products"
+    },
+    "Manufacturer": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::manufacturer.manufacturer"
+    },
+    "StrainType": {
+      "type": "enumeration",
+      "enum": [
+        "Hybrid",
+        "Indica",
+        "Sativa"
+      ]
+    },
+    "Effects": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::effect.effect"
+    },
+    "Hidden": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "Price": {
+      "type": "string",
+      "required": true
+    },
+    "Order": {
+      "type": "integer",
+      "required": true,
+      "default": 0
+    }
+  }
+}
